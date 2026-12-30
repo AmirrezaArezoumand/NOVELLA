@@ -1,14 +1,14 @@
 # Tasks
 
 ## Now
-- [ ] Foundation: workspace, CI
-- [ ] Design tokens, light/dark, RTL shell
-- [ ] Home, shop, product, cart, wishlist
+- [x] Foundation: workspace, CI
+- [x] Design tokens, light/dark, RTL shell
+- [x] Home, shop, product, cart, wishlist
 
 ## Next
-- [ ] `packages/database`: Prisma schema + first migration
+- [x] `packages/database`: Prisma schema + first migration (catalogue, inventory)
 - [ ] `apps/api`: NestJS health + catalogue endpoints
-- [ ] Docker Compose: PostgreSQL, Redis
+- [x] Docker Compose: PostgreSQL, Redis
 - [ ] Replace demo catalogue with API data
 
 ## Blocked on business input
