@@ -2,14 +2,7 @@
 export type Rial = number;
 
 export type CategorySlug =
-  | "ring"
-  | "necklace"
-  | "bracelet"
-  | "earrings"
-  | "watch"
-  | "sunglasses"
-  | "bag"
-  | "hair";
+  "ring" | "necklace" | "bracelet" | "earrings" | "watch" | "sunglasses" | "bag" | "hair";
 
 export type CategoryGroup = "jewelry" | "accessories";
 
