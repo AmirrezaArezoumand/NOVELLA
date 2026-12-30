@@ -1,0 +1,15 @@
+node_modules/
+.next/
+dist/
+out/
+coverage/
+.turbo/
+.vercel/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# secrets
+.env
+.env.*
+!.env.example
