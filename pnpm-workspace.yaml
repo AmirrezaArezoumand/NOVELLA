@@ -4,4 +4,6 @@ packages:
 
 onlyBuiltDependencies:
   - sharp
+  - prisma
+  - "@prisma/engines"
   - unrs-resolver
