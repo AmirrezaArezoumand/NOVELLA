@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.1.0 — 2026-12-30
+### Added
+- Planning documents (Phase 00).
+- pnpm + Turborepo workspace, shared types and utilities, CI.
+- Persian RTL storefront with light/dark themes on a demo catalogue: home, shop with filters,
+  product, cart, wishlist, about and care guide.
+- Prisma schema and first migration for catalogue and inventory; Docker Compose.
+
+### Known limitations
+- Demo products, prices and low-resolution placeholder images.
+- No accounts, checkout, payment, admin or API yet. English UI not yet available.
