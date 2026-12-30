@@ -23,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body>
         <ThemeProvider>
-          <a href="#main" className="btn sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-2">
+          <a
+            href="#main"
+            className="btn sr-only focus:not-sr-only focus:fixed focus:z-50 focus:m-2"
+          >
             پرش به محتوا
           </a>
           <Header />

@@ -26,7 +26,10 @@ export function Header() {
           <label className="relative block w-full">
             <span className="sr-only">جستجوی محصول</span>
             <input name="q" type="search" placeholder="جستجوی محصول..." className="field pe-10" />
-            <Search className="pointer-events-none absolute end-3 top-3 size-5 text-muted" aria-hidden />
+            <Search
+              className="pointer-events-none absolute end-3 top-3 size-5 text-muted"
+              aria-hidden
+            />
           </label>
         </form>
         <Link href="/shop#search" className={`${icon} md:hidden`} aria-label="جستجو">
