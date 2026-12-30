@@ -3,7 +3,7 @@
 | Phase | Scope | Status |
 |---|---|---|
 | 00 | Discovery and architecture | Done |
-| 01 | Foundation (monorepo, TS, lint, CI) | In progress; PostgreSQL, Prisma, Redis, Docker pending |
+| 01 | Foundation: monorepo, TS, lint, CI, Prisma, Docker | Done (NestJS API and Redis usage pending) |
 | 02 | Design system (tokens, themes, RTL) | In progress |
 | 03 | Storefront | In progress (demo catalogue) |
 | 04 | Admin, products, inventory | Planned |
