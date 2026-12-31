@@ -1,16 +1,19 @@
 "use client";
 
-import { formatToman, lineTotal, toPersianDigits } from "@novella/utils";
+import { formatToman, toPersianDigits } from "@novella/utils";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { findVariant } from "@/lib/catalog";
-import { MAX_QUANTITY, setQuantity, useStore } from "@/lib/store";
+import { OrderSummary } from "@/components/order-summary";
+import { cartLines } from "@/lib/cart-lines";
+import { findCoupon } from "@/lib/checkout";
+import { MAX_QUANTITY, setCoupon, setQuantity, useStore } from "@/lib/store";
+import { CouponForm } from "./coupon-form";
 
 const step = "grid size-11 cursor-pointer place-items-center disabled:opacity-40";
 
 export function CartView() {
-  const { cart, ready } = useStore();
+  const { cart, coupon, ready } = useStore();
   if (!ready)
     return (
       <p role="status" className="mt-6 text-muted">
@@ -18,11 +21,7 @@ export function CartView() {
       </p>
     );
 
-  // Prices always come from the catalogue, never from browser storage.
-  const lines = cart.flatMap((line) => {
-    const found = findVariant(line.productId, line.variantId);
-    return found ? [{ ...found, quantity: line.quantity }] : [];
-  });
+  const lines = cartLines(cart);
 
   if (lines.length === 0) {
     return (
@@ -34,8 +33,6 @@ export function CartView() {
       </div>
     );
   }
-
-  const total = lines.reduce((sum, l) => sum + lineTotal(l.variant.price, l.quantity), 0);
 
   return (
     <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
@@ -94,16 +91,16 @@ export function CartView() {
           </li>
         ))}
       </ul>
-      <aside className="rounded-2xl border border-line bg-surface p-5">
-        <h2 className="font-extrabold">خلاصه‌ی سفارش</h2>
-        <p className="mt-4 flex justify-between">
-          <span>جمع کالاها</span>
-          <strong className="text-gold">{formatToman(total)}</strong>
-        </p>
-        <p className="mt-4 text-sm leading-7 text-muted">
-          ثبت سفارش و پرداخت هنوز فعال نیست. هزینه‌ی ارسال و مالیات پس از تعیین قوانین فروشگاه
-          محاسبه می‌شود.
-        </p>
+      <aside className="space-y-4">
+        <CouponForm applied={findCoupon(coupon ?? "")?.code} onChange={setCoupon} />
+        <OrderSummary lines={lines} couponCode={coupon}>
+          <Link href="/checkout" className="btn mt-4 w-full">
+            ادامه‌ی خرید
+          </Link>
+          <p className="mt-3 text-xs leading-6 text-muted">
+            هزینه‌ی ارسال در مرحله‌ی بعد اضافه می‌شود.
+          </p>
+        </OrderSummary>
       </aside>
     </div>
   );
