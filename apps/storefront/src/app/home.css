@@ -1,0 +1,541 @@
+.campaign {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--surface);
+  min-height: clamp(310px, 33.15vw, 530px);
+  display: grid;
+  align-items: center;
+}
+.campaign-art,
+.feature-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-position: center 25%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: reveal 0.35s ease-out;
+}
+.portrait .campaign-art {
+  background-image: url("/images/studio/campaign.webp");
+}
+.dark .portrait .campaign-art {
+  background-image: url("/images/studio/campaign-dark.webp");
+}
+@keyframes reveal {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.campaign-copy {
+  width: 47%;
+  text-align: center;
+  padding: 22px 0 38px;
+}
+.campaign-name {
+  font: 600 clamp(25px, 2.5vw, 39px)/1 var(--font-display);
+  letter-spacing: 0.055em;
+  margin-bottom: 16px;
+}
+.campaign-copy h1 {
+  font-weight: 650;
+  line-height: 1.6;
+  font-size: clamp(20px, 2.15vw, 33px);
+}
+.campaign-copy h1 strong {
+  font-weight: 950;
+  font-size: clamp(29px, 3.1vw, 47px);
+}
+.campaign-copy p {
+  font-size: clamp(15px, 1.36vw, 21px);
+  margin-top: 6px;
+}
+.campaign-copy > .btn {
+  margin-top: 24px;
+  font-size: 16px;
+  border-radius: 16px;
+  gap: 22px;
+  min-height: 50px;
+  padding-inline: 26px;
+}
+.campaign-controls {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+}
+.campaign-controls button {
+  display: grid;
+  height: 38px;
+  width: 23px;
+  place-items: center;
+}
+.campaign-controls button span {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #fffcf2cf;
+  box-shadow: 0 0 0 1px #39291244;
+}
+.campaign-controls button[aria-pressed="true"] span {
+  background: #302115;
+}
+.dark .campaign-controls button[aria-pressed="true"] span {
+  background: #e1b469;
+}
+.campaign-controls button:has(svg) {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.campaign-controls:is(:hover, :focus-within) button:has(svg) {
+  opacity: 1;
+}
+.minimal .campaign-art,
+.feature-art,
+.gifting .campaign-art {
+  right: auto;
+  width: 63%;
+  background-position: center;
+  background-image: url("/images/rings-banner.webp");
+  mask-image: linear-gradient(to right, black 73%, transparent 100%);
+}
+.gifting .campaign-art {
+  background-image: url("/images/studio/earrings-pearl.webp");
+}
+.dark .gifting .campaign-art {
+  background-image: url("/images/studio/earrings-pearl-dark.webp");
+}
+.dark .minimal .campaign-art,
+.dark .feature-art {
+  background-image: url("/images/studio/ring-solitaire-dark.webp");
+}
+.home-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+  padding-top: 27px;
+}
+.home-title {
+  font-size: clamp(20px, 1.68vw, 26px);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.home-title:before,
+.home-title:after {
+  content: "";
+  height: 1.5px;
+  width: 40px;
+  background: var(--accent);
+}
+.categories-strip {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: clamp(9px, 1.2vw, 18px);
+}
+.categories-strip a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 750;
+  font-size: 14px;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+.categories-strip img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  mask-image: linear-gradient(black 76%, transparent 102%);
+}
+.categories-strip span {
+  position: relative;
+  margin: -1px 0 9px;
+  white-space: nowrap;
+}
+.categories-strip a:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+.see-all {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 44px;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-weight: 650;
+  font-size: 14px;
+}
+.see-all:hover,
+.tile-info h3:hover,
+.services a:hover {
+  color: var(--gold);
+}
+.product-tile {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px #3a230807;
+  border-radius: 16px;
+  transition: border-color 0.2s;
+}
+.product-tile:hover {
+  border-color: var(--accent);
+}
+.product-tile .tile-heart {
+  top: 8px;
+  left: 8px;
+  border: 0;
+  background: color-mix(in srgb, var(--bg) 87%, transparent);
+  width: 37px;
+  height: 37px;
+}
+.tile-info {
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  gap: 9px;
+  flex-grow: 1;
+  padding: 15px 12px 12px;
+}
+.tile-info h3 {
+  font-weight: 750;
+  font-size: 15px;
+}
+.tile-info > p {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 800;
+}
+.tile-info > div > .btn {
+  padding-inline: 4px;
+  gap: 8px;
+  border-radius: 10px;
+  min-height: 42px;
+  font-size: 14px;
+}
+.newest .product-tile > a img {
+  aspect-ratio: 1.27;
+  object-position: center 56%;
+}
+.newest .product-tile > a img[src*="necklace"] {
+  object-position: center 85%;
+}
+.quick-view {
+  margin: auto;
+  width: min(390px, calc(100vw - 28px));
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+.quick-view::backdrop {
+  background: #21150470;
+  backdrop-filter: blur(4px);
+}
+.minimal-feature {
+  border-radius: 19px;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+  background: var(--surface);
+  text-align: center;
+  padding: 34px 0 34px 56%;
+  border: 1px solid var(--line);
+}
+.brand-story,
+.services,
+.newsletter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+.brand-story > div:last-child {
+  text-align: center;
+  padding-inline: 6%;
+}
+.brand-story p {
+  line-height: 2.05;
+  font-size: 15px;
+  color: var(--muted);
+}
+.story-art {
+  min-height: 225px;
+  border-radius: 18px;
+  background: url("/images/studio/necklace-clover.webp") center 85% / cover;
+}
+.dark .story-art {
+  background-image: url("/images/studio/necklace-clover-dark.webp");
+  background-position: center 85%;
+}
+.services,
+.newsletter {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 28px;
+}
+.services {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.services a {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.services svg {
+  color: var(--gold);
+}
+.newsletter {
+  padding: 32px 6%;
+  background: linear-gradient(105deg, var(--surface), var(--bg), var(--surface));
+}
+.newsletter p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.newsletter form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.newsletter small {
+  grid-column: 1/-1;
+  color: var(--muted);
+}
+@media (width < 64rem) {
+  .campaign-art {
+    background-position: 30% center;
+  }
+  .campaign-copy {
+    width: 49%;
+  }
+  .categories-strip {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 50px) / 6);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    gap: 10px;
+    padding-top: 4px;
+  }
+  .categories-strip li {
+    scroll-snap-align: start;
+  }
+  .services,
+  .newsletter {
+    padding: 18px;
+  }
+  .services a {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .tile-info h3,
+  .tile-info > p {
+    font-size: 14px;
+  }
+}
+@media (width < 48rem) {
+  .campaign {
+    min-height: clamp(235px, 60vw, 306px);
+  }
+  .campaign-art {
+    background-position: 40% center;
+  }
+  .campaign-inner {
+    padding-inline: 8px;
+  }
+  .campaign-copy {
+    width: 46%;
+  }
+  .campaign-copy h1 {
+    font-size: clamp(13px, 3.5vw, 20px);
+  }
+  .campaign-copy h1 strong {
+    font-size: clamp(18px, 4.85vw, 26px);
+  }
+  .campaign-copy p {
+    display: none;
+  }
+  .campaign-name {
+    font-size: clamp(21px, 5.8vw, 30px);
+    margin-bottom: 13px;
+  }
+  .campaign-copy > .btn {
+    font-size: clamp(11px, 2.85vw, 15px);
+    min-height: 41px;
+    gap: 5px;
+    padding-inline: 10px;
+    border-radius: 11px;
+    margin-top: 19px;
+  }
+  .campaign-copy > .btn svg {
+    width: 15px;
+  }
+  .campaign-controls {
+    bottom: 3px;
+  }
+  .campaign-controls button span {
+    width: 7px;
+    height: 7px;
+  }
+  .minimal .campaign-art,
+  .feature-art,
+  .gifting .campaign-art {
+    width: 58%;
+    background-position: 42% center;
+  }
+  .home-sections {
+    gap: 22px;
+    padding-top: 15px;
+  }
+  .home-title {
+    gap: 8px;
+    margin-bottom: 13px;
+    font-size: 19px;
+  }
+  .home-title:before,
+  .home-title:after {
+    width: 22px;
+  }
+  .categories-strip {
+    grid-auto-columns: calc((100% - 27px) / 4);
+    gap: 9px;
+  }
+  .categories-strip a {
+    border-radius: 12px;
+    font-size: 12px;
+  }
+  .categories-strip span {
+    margin-bottom: 6px;
+  }
+  .see-all {
+    font-size: 11px;
+    gap: 3px;
+  }
+  .newest .home-title {
+    justify-content: flex-start;
+  }
+  .newest .home-title:after {
+    display: none;
+  }
+  .newest .product-tile > a img {
+    aspect-ratio: 1.13;
+  }
+  .tile-info {
+    padding: 10px 7px 7px;
+    gap: 7px;
+  }
+  .tile-info h3,
+  .tile-info > p {
+    font-size: clamp(12px, 3.45vw, 15px);
+  }
+  .tile-info > div > .btn {
+    min-height: 42px;
+    font-size: clamp(12px, 3.3vw, 14px);
+    gap: 5px;
+  }
+  .product-tile {
+    border-radius: 13px;
+  }
+  .product-tile .tile-heart {
+    top: 5px;
+    left: 5px;
+    width: 34px;
+    height: 34px;
+  }
+  .product-tile .tile-heart svg {
+    width: 18px;
+  }
+  .minimal-feature {
+    padding: 18px 2% 18px 53%;
+  }
+  .minimal-feature .btn {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .brand-story,
+  .newsletter {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .story-art {
+    min-height: 155px;
+  }
+  .services {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 13px;
+  }
+  .services a {
+    justify-content: flex-start;
+    font-size: 12px;
+  }
+  .services svg {
+    width: 22px;
+  }
+  .newsletter .btn {
+    padding: 0 11px;
+  }
+  .newsletter .field {
+    min-width: 0;
+  }
+}
+@media (width<365px) {
+  .campaign {
+    min-height: 221px;
+  }
+  .campaign-art {
+    background-position: 41% center;
+  }
+  .home-sections.shell {
+    padding-inline: 10px;
+  }
+  .home-title {
+    font-size: 17px;
+  }
+  .categories-strip a {
+    font-size: 10px;
+  }
+  .tile-info h3 {
+    font-size: 11.5px;
+  }
+  .quick-view .btn,
+  .quick-view .btn-outline {
+    padding-inline: 12px;
+  }
+}
+@media (width>=1600px) {
+  .campaign {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}

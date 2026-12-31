@@ -6,9 +6,24 @@ export type Query = Record<string, string | string[] | undefined>;
 
 export const SORTS = {
   newest: "جدیدترین",
+  popular: "پرفروش‌ترین",
   "price-asc": "ارزان‌ترین",
   "price-desc": "گران‌ترین",
 } as const;
+
+// Curated ordering for the demo catalogue until order data is available.
+const featured = [
+  "solitaire-ring",
+  "clover-necklace",
+  "pearl-earrings",
+  "minimal-chain-bracelet",
+  "mini-handbag",
+  "classic-watch",
+];
+const rank = (slug: string) => {
+  const index = featured.indexOf(slug);
+  return index < 0 ? featured.length : index;
+};
 
 export type Sort = keyof typeof SORTS;
 
@@ -35,11 +50,14 @@ function toRial(value: string | undefined): number | undefined {
 
 export function parseFilters(query: Query): Filters {
   const sort = first(query.sort);
+  const group = first(query.group);
+  const collection = first(query.collection);
+  const chosen = new Set(list(query.category));
   return {
-    q: (first(query.q) ?? "").slice(0, 100),
-    categories: list(query.category),
-    group: first(query.group),
-    collection: first(query.collection),
+    q: (first(query.q) ?? "").trim().slice(0, 100),
+    categories: categories.filter((c) => chosen.has(c.slug)).map((c) => c.slug),
+    group: group === "jewelry" || group === "accessories" ? group : undefined,
+    collection: collection === "minimal" || collection === "gifts" ? collection : undefined,
     min: toRial(first(query.min)),
     max: toRial(first(query.max)),
     sale: first(query.sale) === "1",
@@ -67,6 +85,10 @@ export function applyFilters(all: Product[], f: Filters): Product[] {
   });
 
   return result.sort((a, b) => {
+    if (f.sort === "popular") {
+      const difference = rank(a.slug) - rank(b.slug);
+      if (difference) return difference;
+    }
     if (f.sort === "price-asc") return a.variants[0].price - b.variants[0].price;
     if (f.sort === "price-desc") return b.variants[0].price - a.variants[0].price;
     return b.createdAt.localeCompare(a.createdAt);

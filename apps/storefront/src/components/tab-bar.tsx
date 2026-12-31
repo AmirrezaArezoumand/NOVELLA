@@ -1,37 +1,31 @@
 "use client";
-
-import { Heart, Home, LayoutGrid, ShoppingCart } from "lucide-react";
+import { Heart, Home, LayoutGrid, ShoppingCart, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { CartBadge } from "./cart-badge";
 
 const tabs = [
   { href: "/", label: "خانه", icon: Home },
   { href: "/shop", label: "فروشگاه", icon: LayoutGrid },
   { href: "/wishlist", label: "علاقه‌مندی‌ها", icon: Heart },
   { href: "/cart", label: "سبد خرید", icon: ShoppingCart },
+  { href: "/account", label: "حساب من", icon: UserRound },
 ];
-
 export function TabBar() {
-  const pathname = usePathname();
+  const path = usePathname();
+  if (path.startsWith("/checkout") || path.startsWith("/products/") || path === "/cart")
+    return null;
   return (
-    <nav
-      aria-label="دسترسی موبایل"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/90 backdrop-blur md:hidden"
-    >
-      <ul className="grid grid-cols-4">
-        {tabs.map(({ href, label, icon: Icon }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              aria-current={pathname === href ? "page" : undefined}
-              className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs aria-[current=page]:text-gold"
-            >
-              <Icon className="size-5" aria-hidden />
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <nav aria-label="دسترسی موبایل" className="bottom-tabs md:hidden">
+      {tabs.map(({ href, label, icon: Icon }) => (
+        <Link key={href} href={href} aria-current={href === path ? "page" : undefined}>
+          <span className="relative">
+            <Icon size={21} aria-hidden />
+            {href === "/cart" && <CartBadge />}
+          </span>
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }

@@ -14,6 +14,7 @@ const config: NextConfig = {
   transpilePackages: ["@novella/types", "@novella/utils"],
   images: { formats: ["image/avif", "image/webp"] },
   poweredByHeader: false,
+  devIndicators: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

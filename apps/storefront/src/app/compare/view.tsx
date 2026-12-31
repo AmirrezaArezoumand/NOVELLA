@@ -1,7 +1,7 @@
 "use client";
 
 import { formatToman } from "@novella/utils";
-import Image from "next/image";
+import Image from "@/components/studio-image";
 import Link from "next/link";
 import { getCategory, products } from "@/lib/catalog";
 import { toggleCompare, useStore } from "@/lib/store";
@@ -50,7 +50,7 @@ export function CompareView() {
                   alt=""
                   width={160}
                   height={160}
-                  className="mx-auto aspect-square w-32 rounded-xl object-cover"
+                  className="jewel-photo mx-auto aspect-square w-32 rounded-xl object-cover"
                 />
                 <Link href={`/products/${p.slug}`} className="mt-2 block py-2">
                   {p.name}

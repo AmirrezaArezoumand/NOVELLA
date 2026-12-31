@@ -24,4 +24,13 @@ describe("catalogue filtering", () => {
   it("hides sold-out products on request", () => {
     expect(run({ available: "1" }).length).toBe(products.length - 1);
   });
+  it("applies the demo bestseller ranking within the selected category", () => {
+    expect(run({ sort: "popular", category: "earrings" })[0]?.slug).toBe("pearl-earrings");
+  });
+  it("normalizes repeated or unknown filter values", () => {
+    expect(parseFilters({ category: ["ring", "ring", "unknown"], group: "none" })).toMatchObject({
+      categories: ["ring"],
+      group: undefined,
+    });
+  });
 });

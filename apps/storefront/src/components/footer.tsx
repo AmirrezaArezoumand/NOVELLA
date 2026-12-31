@@ -33,18 +33,20 @@ const columns = [
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-line bg-surface pb-24 md:pb-8">
-      <div className="shell grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+    <footer className="mt-10 border-t border-line bg-surface pb-24 md:pb-8">
+      <div className="shell grid grid-cols-2 gap-6 py-10 lg:grid-cols-4">
+        <div className="lg:order-last">
           <p className="font-display text-2xl font-semibold" dir="ltr">
             NOVELLA
           </p>
-          <p className="mt-2 text-sm text-muted">زیورآلات و اکسسوری مدرن و مقرون‌به‌صرفه.</p>
+          <p className="mt-2 text-xs leading-6 text-muted sm:text-sm">
+            این فروشگاه نمایشی است. قیمت‌ها آزمایشی‌اند و پرداخت یا ارسال واقعی انجام نمی‌شود.
+          </p>
         </div>
         {columns.map((column) => (
           <nav key={column.title} aria-label={column.title}>
             <h2 className="font-bold">{column.title}</h2>
-            <ul className="mt-2 text-sm text-muted">
+            <ul className="mt-2 text-xs leading-6 text-muted sm:text-sm">
               {column.links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="inline-block py-2 hover:text-gold">

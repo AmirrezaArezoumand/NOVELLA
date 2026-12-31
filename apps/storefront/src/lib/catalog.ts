@@ -4,7 +4,7 @@
  */
 import type { Category, CategorySlug, Product, Variant } from "@novella/types";
 
-const img = (name: string) => `/images/${name}.webp`;
+const img = (name: string) => `/images/studio/${name}.webp`;
 
 export const categories: Category[] = [
   { slug: "earrings", name: "گوشواره", group: "jewelry", image: img("earrings-clover") },
@@ -28,22 +28,38 @@ type Spec = {
   material: string;
   description: string;
   option?: [string, string[]];
+  colors?: { name: string; hex: string }[];
   soldOut?: boolean;
   day: number;
   minimal?: boolean;
 };
 
-function build(spec: Spec, index: number): Product {
+type CatalogVariant = Variant & {
+  measurement: string;
+  color?: { name: string; hex: string };
+};
+
+export type CatalogProduct = Omit<Product, "variants"> & {
+  variants: [CatalogVariant, ...CatalogVariant[]];
+};
+
+function build(spec: Spec, index: number): CatalogProduct {
   const [optionName, labels] = spec.option ?? ["مدل", ["استاندارد"]];
   const id = `p${index + 1}`;
-  const variants = labels.map((label, i): Variant => ({
+  // Color groups are appended so the original cart ids still select the black pendant.
+  const choices = (spec.colors ?? [undefined]).flatMap((color) =>
+    labels.map((measurement) => ({ color, measurement })),
+  );
+  const variants = choices.map(({ color, measurement }, i): CatalogVariant => ({
     id: `${id}-v${i + 1}`,
     sku: `NV-${String(index + 1).padStart(3, "0")}-${i + 1}`,
-    label,
+    measurement,
+    color,
+    label: color ? `${measurement}، ${color.name}` : measurement,
     price: spec.toman * 10,
     compareAtPrice: spec.wasToman ? spec.wasToman * 10 : undefined,
     inStock: !spec.soldOut,
-  })) as [Variant, ...Variant[]];
+  })) as CatalogProduct["variants"];
 
   return {
     id,
@@ -56,7 +72,12 @@ function build(spec: Spec, index: number): Product {
     optionName,
     variants,
     createdAt: `2026-12-${String(spec.day).padStart(2, "0")}`,
-    collections: spec.minimal ? ["minimal"] : [],
+    collections: [
+      ...(spec.minimal ? ["minimal"] : []),
+      ...(["necklace", "bracelet", "earrings", "watch"].includes(spec.category) && !spec.soldOut
+        ? ["gifts"]
+        : []),
+    ],
   };
 }
 
@@ -73,7 +94,13 @@ const specs: Spec[] = [
     toman: 2_490_000,
     wasToman: 3_100_000,
     material: plated,
-    description: "گردنبندی شیک و مینیمال با آویز شبدری مشکی، مناسب استفاده‌ی روزمره و مجالس.",
+    description: "آویز چهاربرگ با حاشیه‌ی طلایی و زنجیر ظریف، برای استفاده‌ی روزمره و مهمانی.",
+    colors: [
+      { name: "مشکی", hex: "#131313" },
+      { name: "سبز", hex: "#205d41" },
+      { name: "صورتی", hex: "#efbbba" },
+      { name: "سفید", hex: "#fffdf8" },
+    ],
     option: ["طول زنجیر", chain],
     day: 29,
   },
@@ -196,7 +223,7 @@ const specs: Spec[] = [
   },
 ];
 
-export const products: Product[] = specs.map(build);
+export const products: CatalogProduct[] = specs.map(build);
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);

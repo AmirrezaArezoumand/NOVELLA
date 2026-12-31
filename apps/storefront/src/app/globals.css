@@ -1,17 +1,19 @@
 @import "tailwindcss";
+@import "./boutique.css";
+@import "./home.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fffcf7;
-  --surface: #f7f3ed;
+  --bg: #fffaf4;
+  --surface: #f6eee4;
   --raised: #ffffff;
-  --text: #262626;
+  --text: #211b18;
   --muted: #66625c;
   --line: #e5ddd1;
-  --gold: #7f6232;
-  --accent: #c9a66b;
-  --btn: #8a6a35;
+  --gold: #945808;
+  --accent: #e1b469;
+  --btn: #9c631e;
   --btn-text: #ffffff;
   --danger: #c03939;
   --error-text: #b3302f;
@@ -19,15 +21,15 @@
 }
 
 .dark {
-  --bg: #141414;
-  --surface: #1c1c1e;
-  --raised: #232325;
+  --bg: #141314;
+  --surface: #211f20;
+  --raised: #242223;
   --text: #f4efe7;
   --muted: #a8a29a;
-  --line: #38342e;
-  --gold: #c9a66b;
-  --btn: #c9a66b;
-  --btn-text: #141414;
+  --line: #433e39;
+  --gold: #e1b469;
+  --btn: #e1b469;
+  --btn-text: #141314;
   --error-text: #ff8b86;
   color-scheme: dark;
 }

@@ -1,45 +1,38 @@
 import type { Product } from "@novella/types";
-import Image from "next/image";
+import { formatToman } from "@novella/utils";
+import Image from "@/components/studio-image";
 import Link from "next/link";
 import { AddToCart } from "./add-to-cart";
-import { Price } from "./price";
 import { WishlistButton } from "./wishlist-button";
+import { ChooseVariant } from "./choose-variant";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product, eager = true }: { product: Product; eager?: boolean }) {
   const [variant] = product.variants;
-  const href = `/products/${product.slug}`;
+  const href = "/products/" + product.slug;
   return (
-    <article className="group relative flex flex-col rounded-2xl border border-line bg-raised p-2">
-      <Link href={href} className="block overflow-hidden rounded-xl bg-surface">
+    <article className="product-tile group">
+      <Link href={href} className="block overflow-hidden bg-surface">
         <Image
+          loading={eager ? "eager" : "lazy"}
           src={product.image}
           alt={product.name}
-          width={360}
-          height={360}
-          sizes="(min-width: 1024px) 280px, 50vw"
-          className="aspect-square w-full object-cover transition duration-300 group-hover:scale-105"
+          width={356}
+          height={356}
+          sizes="(min-width:1024px) 300px, 50vw"
+          className="jewel-photo aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
-      <WishlistButton productId={product.id} name={product.name} className="absolute end-4 top-4" />
-      <div className="flex flex-1 flex-col gap-2 px-1 pt-3 text-center">
-        <h3 className="text-sm font-bold">
-          <Link href={href} className="hover:text-gold">
-            {product.name}
-          </Link>
+      <WishlistButton productId={product.id} name={product.name} className="tile-heart absolute" />
+      <div className="tile-info">
+        <h3>
+          <Link href={href}>{product.name}</Link>
         </h3>
-        <Price variant={variant} />
+        <p>{formatToman(variant.price)}</p>
         <div className="mt-auto">
           {product.variants.length > 1 ? (
-            <Link href={href} className="btn-outline w-full px-1 text-xs sm:text-sm">
-              انتخاب {product.optionName}
-            </Link>
+            <ChooseVariant product={product} />
           ) : (
-            <AddToCart
-              productId={product.id}
-              variantId={variant.id}
-              disabled={!variant.inStock}
-              outline
-            />
+            <AddToCart productId={product.id} variantId={variant.id} disabled={!variant.inStock} />
           )}
         </div>
       </div>
@@ -49,10 +42,10 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function ProductGrid({ items }: { items: Product[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-      {items.map((product) => (
-        <li key={product.id} className="grid">
-          <ProductCard product={product} />
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 xl:gap-4">
+      {items.map((product, index) => (
+        <li key={product.id} className="grid min-w-0">
+          <ProductCard product={product} eager={index < 4} />
         </li>
       ))}
     </ul>

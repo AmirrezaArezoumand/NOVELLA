@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ChevronDown, ChevronLeft, Package, Truck, Heart } from "lucide-react";
+import { Gallery } from "./gallery";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/product-card";
@@ -28,65 +29,97 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
   const category = getCategory(product.category);
   const related = products
-    .filter((p) => p.id !== product.id && p.category === product.category)
+    .filter(
+      (p) =>
+        p.id !== product.id &&
+        p.variants.some((v) => v.inStock) &&
+        getCategory(p.category)?.group === category?.group,
+    )
+    .sort(
+      (a, b) => Number(b.category === product.category) - Number(a.category === product.category),
+    )
     .slice(0, 4);
   const details = [
-    { title: "توضیحات محصول", body: `${product.description} جنس: ${product.material}.` },
+    {
+      title: "توضیحات محصول",
+      body: product.description + " جنس محصول " + product.material + " است.",
+    },
     {
       title: "نگهداری و مراقبت",
       body: "از تماس با آب، عطر و مواد شوینده دور نگه دارید و پس از استفاده با پارچه‌ی نرم تمیز کنید.",
     },
-    { title: "ارسال و بازگشت کالا", body: "شرایط ارسال و بازگشت هنوز تأیید و منتشر نشده است." },
+    {
+      title: "ارسال و تحویل",
+      body: "در این پیش‌نمایش، زمان ارسال استاندارد ۳ تا ۵ روز کاری و ارسال سریع ۱ تا ۲ روز کاری است. سفارشی ارسال نمی‌شود.",
+      href: "/shipping-policy",
+    },
+    {
+      title: "بازگشت کالا",
+      body: "خرید در این نسخه آزمایشی است. شرایط بازگشت پیش از شروع فروش اعلام می‌شود.",
+      href: "/return-policy",
+    },
   ];
-
   return (
-    <div className="shell py-6">
-      <nav aria-label="مسیر صفحه" className="text-sm text-muted">
-        <ol className="flex flex-wrap gap-2">
-          <li>
-            <Link href="/">خانه</Link> ‹
-          </li>
-          <li>
-            <Link href="/shop">فروشگاه</Link> ‹
-          </li>
-          <li>
-            <Link href={`/shop?category=${product.category}`}>{category?.name}</Link> ‹
-          </li>
-          <li aria-current="page" className="text-ink">
-            {product.name}
-          </li>
-        </ol>
+    <div className="shell py-3 md:py-6">
+      <nav
+        aria-label="مسیر صفحه"
+        className="mb-6 hidden items-center gap-2 text-sm text-muted md:flex"
+      >
+        <Link href="/">خانه</Link>
+        <ChevronLeft size={14} />
+        <Link href="/shop">فروشگاه</Link>
+        <ChevronLeft size={14} />
+        <Link href={"/shop?category=" + product.category}>{category?.name}</Link>
+        <ChevronLeft size={14} />
+        <span aria-current="page" className="text-ink">
+          {product.name}
+        </span>
       </nav>
-
-      <div className="mt-4 grid gap-8 md:grid-cols-2">
-        <Image
-          src={product.image}
-          alt={product.name}
-          width={786}
-          height={786}
-          priority
-          sizes="(min-width: 768px) 560px, 100vw"
-          className="aspect-square w-full rounded-3xl bg-surface object-cover"
-        />
-        <div>
-          <h1 className="text-2xl font-extrabold sm:text-3xl">{product.name}</h1>
-          <Purchase product={product} />
-          <div className="mt-6 divide-y divide-line rounded-2xl border border-line">
+      <div className="grid items-start gap-4 md:gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-9 xl:gap-12">
+        <div className="min-w-0">
+          <Gallery key={product.id} product={product} />
+          <div className="mt-5 hidden grid-cols-3 divide-x divide-line rounded-2xl border border-line py-4 text-center text-xs font-semibold md:grid">
+            <Link href="/shipping-policy" className="hover:text-gold">
+              <Truck className="mx-auto mb-2 text-gold" aria-hidden />
+              روش‌های ارسال
+            </Link>
+            <Link href="/care" className="hover:text-gold">
+              <Heart className="mx-auto mb-2 text-gold" aria-hidden />
+              راهنمای مراقبت
+            </Link>
+            <Link href="/return-policy" className="hover:text-gold">
+              <Package className="mx-auto mb-2 text-gold" aria-hidden />
+              بازگشت کالا
+            </Link>
+          </div>
+        </div>
+        <Purchase key={product.id} product={product}>
+          <div className="divide-y divide-line rounded-xl border border-line">
             {details.map((d) => (
-              <details key={d.title} className="px-4">
-                <summary className="min-h-12 cursor-pointer py-3 text-sm font-bold">
+              <details key={d.title} className="group px-3">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-sm font-bold">
                   {d.title}
+                  <ChevronDown
+                    className="size-4 transition-transform group-open:rotate-180"
+                    aria-hidden
+                  />
                 </summary>
-                <p className="pb-4 text-sm leading-7 text-muted">{d.body}</p>
+                <p className="pb-4 text-sm leading-7 text-muted">
+                  {d.body}
+                  {d.href && (
+                    <Link className="block text-gold" href={d.href}>
+                      اطلاعات بیشتر
+                    </Link>
+                  )}
+                </p>
               </details>
             ))}
           </div>
-        </div>
+        </Purchase>
       </div>
-
       {related.length > 0 && (
-        <section className="mt-12">
-          <h2 className="section-title mb-4">محصولات مشابه</h2>
+        <section className="mt-10 border-t border-line pt-6">
+          <h2 className="section-title mb-5">پیشنهادهای مشابه</h2>
           <ProductGrid items={related} />
         </section>
       )}
