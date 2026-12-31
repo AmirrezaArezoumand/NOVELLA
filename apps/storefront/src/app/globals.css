@@ -14,6 +14,7 @@
   --btn: #8a6a35;
   --btn-text: #ffffff;
   --danger: #c03939;
+  --error-text: #b3302f;
   color-scheme: light;
 }
 
@@ -27,6 +28,7 @@
   --gold: #c9a66b;
   --btn: #c9a66b;
   --btn-text: #141414;
+  --error-text: #ff8b86;
   color-scheme: dark;
 }
 
@@ -42,6 +44,7 @@
   --color-btn: var(--btn);
   --color-btn-text: var(--btn-text);
   --color-danger: var(--danger);
+  --color-error: var(--error-text);
   --font-sans: "Vazirmatn Variable", "Inter Variable", system-ui, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, serif;
 }
