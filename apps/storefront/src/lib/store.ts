@@ -12,6 +12,7 @@ export interface CartLine {
 interface State {
   cart: CartLine[];
   wishlist: string[];
+  coupon?: string;
   ready: boolean;
 }
 
@@ -35,7 +36,8 @@ function load(): State {
     const wishlist = (Array.isArray(raw.wishlist) ? raw.wishlist : []).filter(
       (id) => typeof id === "string",
     );
-    return { cart, wishlist, ready: true };
+    const coupon = typeof raw.coupon === "string" ? raw.coupon.slice(0, 32) : undefined;
+    return { cart, wishlist, coupon, ready: true };
   } catch {
     return { ...EMPTY, ready: true };
   }
@@ -46,7 +48,10 @@ const snapshot = () => (state ??= load());
 function commit(next: State) {
   state = next;
   try {
-    localStorage.setItem(KEY, JSON.stringify({ cart: next.cart, wishlist: next.wishlist }));
+    localStorage.setItem(
+      KEY,
+      JSON.stringify({ cart: next.cart, wishlist: next.wishlist, coupon: next.coupon }),
+    );
   } catch {
     // Storage can be unavailable (private mode); the session copy still works.
   }
@@ -95,4 +100,12 @@ export function toggleWishlist(productId: string) {
     ? current.wishlist.filter((id) => id !== productId)
     : [...current.wishlist, productId];
   commit({ ...current, wishlist });
+}
+
+export function setCoupon(coupon: string | undefined) {
+  commit({ ...snapshot(), coupon });
+}
+
+export function clearCart() {
+  commit({ ...snapshot(), cart: [], coupon: undefined });
 }

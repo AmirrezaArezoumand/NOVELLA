@@ -1,17 +1,76 @@
+<div align="center">
+
 # NOVELLA
 
-**Elegance in Every Detail.** — affordable-luxury fashion jewelry & accessories.
+**Elegance in Every Detail.**
 
-A hybrid commerce platform (B2C first), built as a pnpm + Turborepo monorepo.
+پیش‌نمایش فروشگاه زیورآلات و اکسسوری · A preview storefront for fashion jewelry
 
-See [ROADMAP.md](ROADMAP.md) for phases and [docs/](docs/) for architecture.
+[![CI](https://github.com/AmirrezaArezoumand/NOVELLA/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirrezaArezoumand/NOVELLA/actions/workflows/ci.yml)
 
-## Run locally
+</div>
+
+> **نسخه‌ی نمایشی است.** محصولات، قیمت‌ها، کد تخفیف و سفارش‌ها آزمایشی‌اند. هیچ پرداختی انجام
+> نمی‌شود و هیچ کالایی ارسال نمی‌شود.
+
+| صفحه‌ی اصلی (روشن) | فروشگاه (تیره) |
+|---|---|
+| ![صفحه‌ی اصلی](docs/screenshots/home-light.jpg) | ![فروشگاه](docs/screenshots/shop-dark.jpg) |
+
+<div align="center">
+  <img src="docs/screenshots/product-mobile.jpg" width="260" alt="صفحه‌ی محصول در موبایل">
+  <img src="docs/screenshots/home-mobile-dark.jpg" width="260" alt="صفحه‌ی اصلی در موبایل، تم تیره">
+</div>
+
+## امکانات
+
+- رابط فارسی و راست‌چین، واکنش‌گرا با نوار پایین در موبایل
+- تم روشن، تیره و هماهنگ با سیستم
+- فروشگاه با جستجوی سازگار با حروف عربی و فارسی، فیلتر و مرتب‌سازی
+- صفحه‌ی محصول با انتخاب سایز یا طول زنجیر
+- سبد خرید و علاقه‌مندی‌ها (ذخیره در مرورگر)
+- تسویه‌حساب آزمایشی با کد تخفیف `NOVELLA10`
+
+## فناوری‌ها
+
+Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · pnpm + Turborepo · Vitest · Prisma + PostgreSQL (طرح پایه)
+
+## اجرا روی سیستم خودتان
+
+نیازمندی: Node.js 22 و pnpm 10.
+
 ```bash
 pnpm install
-pnpm dev        # http://localhost:3000
+pnpm dev          # http://localhost:3000
 ```
 
-## Deploy a preview on Vercel
-Import this repository at <https://vercel.com/new>, set **Root Directory** to `apps/storefront`
-and deploy. Each push to `main` then updates the site; pull requests get preview URLs.
+| دستور | کار |
+|---|---|
+| `pnpm lint` | بررسی کد |
+| `pnpm typecheck` | بررسی نوع‌ها |
+| `pnpm test` | تست‌ها |
+| `pnpm build` | ساخت نسخه‌ی نهایی |
+
+## ساختار
+
+```text
+apps/storefront     فروشگاه (Next.js)
+packages/utils      پول، متن فارسی و اعتبارسنجی
+packages/types      نوع‌های مشترک
+packages/database   اسکیمای Prisma و مایگریشن
+docs/               معماری، دیتابیس، دیزاین‌سیستم و امنیت
+```
+
+## محدودیت‌های فعلی
+
+هنوز حساب کاربری، پرداخت واقعی، پنل مدیریت، API و نسخه‌ی انگلیسی ساخته نشده است. تصاویر موقت و
+کم‌کیفیت‌اند. جزئیات در [ROADMAP.md](ROADMAP.md) و [CHANGELOG.md](CHANGELOG.md).
+
+## گردش کار گیت
+
+شاخه‌ها از `develop` ساخته و با Pull Request ادغام می‌شوند؛ `main` نسخه‌ی منتشرشده است.
+پیام کامیت‌ها طبق [Conventional Commits](https://www.conventionalcommits.org) است.
+
+## Deployment (Vercel)
+
+Root Directory: `apps/storefront`. Every push to `main` updates the production site.
