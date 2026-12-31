@@ -6,6 +6,8 @@
 
 پیش‌نمایش فروشگاه زیورآلات و اکسسوری · A preview storefront for fashion jewelry
 
+### [🔗 مشاهده‌ی آنلاین: novella-neon.vercel.app](https://novella-neon.vercel.app)
+
 [![CI](https://github.com/AmirrezaArezoumand/NOVELLA/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirrezaArezoumand/NOVELLA/actions/workflows/ci.yml)
 
 </div>
@@ -73,4 +75,5 @@ docs/               معماری، دیتابیس، دیزاین‌سیستم و
 
 ## Deployment (Vercel)
 
-Root Directory: `apps/storefront`. Every push to `main` updates the production site.
+Live at <https://novella-neon.vercel.app>, built from `main` with Root Directory `apps/storefront`.
+Automatic redeploys on push require the Vercel GitHub app to be connected to this repository.
