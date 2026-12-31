@@ -5,16 +5,28 @@ const columns = [
     title: "دسترسی سریع",
     links: [
       { href: "/shop", label: "فروشگاه" },
-      { href: "/shop?sale=1", label: "تخفیف‌ها" },
-      { href: "/wishlist", label: "علاقه‌مندی‌ها" },
-      { href: "/cart", label: "سبد خرید" },
+      { href: "/compare", label: "مقایسه‌ی محصولات" },
+      { href: "/blog", label: "مجله" },
+      { href: "/wholesale", label: "همکاری و خرید عمده" },
     ],
   },
   {
-    title: "راهنما و برند",
+    title: "راهنما و پشتیبانی",
+    links: [
+      { href: "/faq", label: "سؤالات متداول" },
+      { href: "/size-guide", label: "راهنمای سایز" },
+      { href: "/care", label: "راهنمای نگهداری" },
+      { href: "/contact", label: "تماس با ما" },
+    ],
+  },
+  {
+    title: "درباره و قوانین",
     links: [
       { href: "/about", label: "درباره‌ی ما" },
-      { href: "/care", label: "راهنمای نگهداری" },
+      { href: "/shipping-policy", label: "شیوه‌ی ارسال" },
+      { href: "/return-policy", label: "بازگشت کالا" },
+      { href: "/privacy", label: "حریم خصوصی" },
+      { href: "/terms", label: "قوانین و مقررات" },
     ],
   },
 ];
@@ -22,7 +34,7 @@ const columns = [
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-line bg-surface pb-24 md:pb-8">
-      <div className="shell grid gap-8 py-10 sm:grid-cols-3">
+      <div className="shell grid gap-8 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-2xl font-semibold" dir="ltr">
             NOVELLA
