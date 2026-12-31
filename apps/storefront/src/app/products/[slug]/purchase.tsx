@@ -6,6 +6,7 @@ import { Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { AddToCart } from "@/components/add-to-cart";
 import { Price } from "@/components/price";
+import { CompareButton } from "@/components/compare-button";
 import { WishlistButton } from "@/components/wishlist-button";
 import { MAX_QUANTITY } from "@/lib/store";
 
@@ -75,6 +76,7 @@ export function Purchase({ product }: { product: Product }) {
         />
         <WishlistButton productId={product.id} name={product.name} className="shrink-0" />
       </div>
+      <CompareButton productId={product.id} />
     </div>
   );
 }
