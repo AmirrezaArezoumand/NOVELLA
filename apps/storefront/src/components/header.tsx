@@ -11,6 +11,7 @@ export const NAV = [
   { href: "/shop?collection=minimal", label: "کالکشن مینیمال" },
   { href: "/shop?sort=newest", label: "جدیدترین‌ها" },
   { href: "/shop?sale=1", label: "تخفیف‌ها" },
+  { href: "/blog", label: "مجله" },
 ];
 
 const icon = "relative grid size-11 place-items-center rounded-full hover:text-gold";
