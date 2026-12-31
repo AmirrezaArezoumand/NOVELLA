@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 — 2026-12-31
+### Added
+- Product comparison, blog, FAQ, size guide, contact, wholesale and draft policy pages.
+
 ## 0.2.0 — 2026-12-31
 ### Added
 - Demo coupon, order summary and demo checkout with Iranian mobile and postal code validation.

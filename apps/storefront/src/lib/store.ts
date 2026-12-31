@@ -13,12 +13,14 @@ interface State {
   cart: CartLine[];
   wishlist: string[];
   coupon?: string;
+  compare: string[];
   ready: boolean;
 }
 
 export const MAX_QUANTITY = 10;
 const KEY = "novella:v1";
-const EMPTY: State = { cart: [], wishlist: [], ready: false };
+export const MAX_COMPARE = 3;
+const EMPTY: State = { cart: [], wishlist: [], compare: [], ready: false };
 const listeners = new Set<() => void>();
 let state: State | undefined;
 
@@ -37,7 +39,10 @@ function load(): State {
       (id) => typeof id === "string",
     );
     const coupon = typeof raw.coupon === "string" ? raw.coupon.slice(0, 32) : undefined;
-    return { cart, wishlist, coupon, ready: true };
+    const compare = (Array.isArray(raw.compare) ? raw.compare : [])
+      .filter((id) => typeof id === "string")
+      .slice(0, MAX_COMPARE);
+    return { cart, wishlist, coupon, compare, ready: true };
   } catch {
     return { ...EMPTY, ready: true };
   }
@@ -50,7 +55,12 @@ function commit(next: State) {
   try {
     localStorage.setItem(
       KEY,
-      JSON.stringify({ cart: next.cart, wishlist: next.wishlist, coupon: next.coupon }),
+      JSON.stringify({
+        cart: next.cart,
+        wishlist: next.wishlist,
+        coupon: next.coupon,
+        compare: next.compare,
+      }),
     );
   } catch {
     // Storage can be unavailable (private mode); the session copy still works.
@@ -108,4 +118,13 @@ export function setCoupon(coupon: string | undefined) {
 
 export function clearCart() {
   commit({ ...snapshot(), cart: [], coupon: undefined });
+}
+
+/** Adds or removes a product; a full comparison list ignores further additions. */
+export function toggleCompare(productId: string) {
+  const current = snapshot();
+  const compare = current.compare.includes(productId)
+    ? current.compare.filter((id) => id !== productId)
+    : [...current.compare, productId].slice(0, MAX_COMPARE);
+  commit({ ...current, compare });
 }
